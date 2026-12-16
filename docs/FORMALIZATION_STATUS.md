@@ -30,7 +30,6 @@ These claims are not represented as completed Lean theorems in the published cor
 ## Build
 
 ```bash
-lake update
 lake exe cache get
 lake build
 lake env lean lean/AxiomsAudit.lean

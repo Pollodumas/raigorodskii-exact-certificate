@@ -8,15 +8,15 @@ This document records verified interfaces and exact certificates for future work
 
 Use the monic polynomial
 
-\[
+$$
 R(y)=y^6-22y^5+162y^4-330y^3-639y^2+2268y-10044.
-\]
+$$
 
 Modulo `5`, it becomes
 
-\[
+$$
 y^6+3y^5+2y^4+y^2+3y+1.
-\]
+$$
 
 The exact verifiers give a Rabin certificate for irreducibility. A Lean implementation can formalize that quotient-ring test directly, or prove that a reducible monic sextic has an irreducible factor of degree at most three and rule out roots over concrete fields of cardinalities `5`, `25`, and `125` by finite computation.
 
@@ -26,9 +26,9 @@ At the pinned Mathlib revision, `Polynomial.Monic.irreducible_iff_irreducible_ma
 
 After identifying the degree-six minimal polynomial, the monic polynomial of `dγ_R` has coefficients
 
-\[
+$$
 [y^5]= -\frac{11d}{3},\qquad [y^4]=\frac{9d^2}{2}.
-\]
+$$
 
 If `dγ_R` is integral, these coefficients must be integers, forcing `3 ∣ d` and `2 ∣ d`. The relevant fraction-field interfaces are `minpoly.isIntegrallyClosed_eq_field_fractions` and `minpoly.isIntegrallyClosed_dvd`.
 
