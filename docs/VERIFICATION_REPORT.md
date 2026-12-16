@@ -7,53 +7,50 @@
 
 For
 
-\[
-F(s)=\frac{1+s+s^3}{1+s^2+s^4},\qquad 0<s<1,
-\]
+$$
+F(s)=\frac{1+s+s^3}{1+s^2+s^4},\qquad 0 < s < 1,
+$$
 
-the manuscript defines \(\gamma_{\mathrm R}=\max F(s)\). The optimizer is the unique root in \((0,1)\) of
+the manuscript defines $\gamma_{\mathrm R}=\max F(s)$. The optimizer is the unique root in $(0,1)$ of
 
-\[
+$$
 P(s)=1-2s+2s^2-4s^3-2s^4-s^6.
-\]
+$$
 
-Eliminating \(s\) gives
+Eliminating $s$ gives
 
-\[
+$$
 Q(x)=144x^6-528x^5+648x^4-220x^3-71x^2+42x-31,
-\]
+$$
 
 and
 
-\[
+$$
 1.2395667407265985397097751707397283370137
 <\gamma_{\mathrm R}<
 1.2395667407265985397097751707397283370138.
-\]
+$$
 
 ## 2. Exact checks
 
 The SymPy verifier and the independent standard-library verifier check, using exact arithmetic:
 
-1. the derivative identity for \(F\) and the exact positivity decomposition of \(-P'\);
+1. the derivative identity for $F$ and the exact positivity decomposition of $-P'$;
 2. positivity of the denominator;
-3. the full symbolic Sylvester resultant \(\operatorname{Res}_s(P,xD-N)=3Q(x)\);
-4. primitivity and irreducibility of \(Q\) using a Rabin certificate modulo `5`;
-5. exact optimizer and constant enclosures of widths \(10^{-18}\) and \(10^{-40}\);
+3. the full symbolic Sylvester resultant $\mathrm{Res}_s(P,xD-N)=3Q(x)$;
+4. primitivity and irreducibility of $Q$ using a Rabin certificate modulo `5`;
+5. exact optimizer and constant enclosures of widths $10^{-18}$ and $10^{-40}$;
 6. an exact Sturm count of the two real roots;
 7. an independent elementary root-count certificate using positive power and Bernstein coefficients;
-8. strict monotonicity of \(Q\) on \([6/5,\infty)\);
-9. the monic integral model
-   \[
-   R(y)=y^6-22y^5+162y^4-330y^3-639y^2+2268y-10044;
-   \]
+8. strict monotonicity of $Q$ on $[6/5,\infty)$;
+9. the monic integral model $R(y)=y^6-22y^5+162y^4-330y^3-639y^2+2268y-10044$;
 10. minimality of the positive integral scaling factor `6`;
-11. the discriminants of \(Q\) and \(R\);
+11. the discriminants of $Q$ and $R$;
 12. the modular factorizations at `61` and `107` and all Dedekind hypotheses;
 13. that `61` and `107` are the least unramified primes with patterns `[1,5]` and `[1,1,1,1,2]`;
-14. the group-theoretic conclusion \(\operatorname{Gal}(Q/\mathbb Q)\cong S_6\).
+14. the group-theoretic conclusion $\mathrm{Gal}(Q/\mathbb Q)\cong S_6$.
 
-The standard-library verifier computes its symbolic resultant by fraction-free Bareiss elimination over \(\mathbb Z[x]\). Its finite-field, Sturm, discriminant, Bernstein, and permutation-group routines do not call a computer-algebra system.
+The standard-library verifier computes its symbolic resultant by fraction-free Bareiss elimination over $\mathbb Z[x]$. Its finite-field, Sturm, discriminant, Bernstein, and permutation-group routines do not call a computer-algebra system.
 
 All checks use explicit exceptions rather than Python `assert`. The scripts produce the same output under normal execution and `python -O`.
 
@@ -107,7 +104,6 @@ python -m pip install -r verification/requirements_raigorodskii_v0_9.txt
 python verification/verify_raigorodskii_certificate_v0_9.py
 python verification/verify_raigorodskii_certificate_stdlib_v0_9.py
 python verification/mutation_test_harness_v0_9.py
-lake update
 lake exe cache get
 lake build
 lake env lean lean/AxiomsAudit.lean

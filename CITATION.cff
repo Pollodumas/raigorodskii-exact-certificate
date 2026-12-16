@@ -7,4 +7,13 @@ authors:
   - family-names: "Paz Marchese"
     given-names: "Joaquín"
 repository-code: "https://github.com/Pollodumas/raigorodskii-exact-certificate"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - chromatic number
+  - exact arithmetic
+  - algebraic number
+  - Lean 4
+  - formal verification
 type: software

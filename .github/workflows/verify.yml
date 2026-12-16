@@ -46,7 +46,6 @@ jobs:
 
       - name: Verify Lean core and audit axioms
         run: |
-          lake update
           lake exe cache get
           if grep -RInE --include='*.lean' '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' lean; then
             echo "Lean source contains a placeholder proof."
@@ -85,9 +84,6 @@ jobs:
           test ! -e verification/verify_raigorodskii_certificate_v0_8.py
           test ! -e verification/verify_raigorodskii_certificate_stdlib_v0_8.py
           test ! -e verification/requirements_raigorodskii_v0_8.txt
-          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
-            test "$(git ls-remote --heads origin | wc -l)" -eq 1
-          fi
 
       - name: Upload verification logs
         uses: actions/upload-artifact@v4
