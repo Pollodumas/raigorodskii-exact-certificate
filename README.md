@@ -7,7 +7,7 @@ This repository contains a mathematical note, two independent exact-arithmetic v
 Starting from Näslund's one-variable formulation at `(k,m,ℓ) = (1,1,3)`, define
 
 $$
-F(s)=\frac{1+s+s^3}{1+s^2+s^4}, \qquad 0<s<1.
+F(s)=\frac{1+s+s^3}{1+s^2+s^4}, \qquad 0 < s < 1.
 $$
 
 Its maximum $\gamma_{\mathrm R}$ is the unique real root greater than $1.2$ of
